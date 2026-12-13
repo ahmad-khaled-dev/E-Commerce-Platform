@@ -9,7 +9,7 @@ namespace E.Domain.Entites
     {
         public int Id { get; private set; }
 
-        public int UserId { get; private set; }
+        public int CustomerId { get; private set; }
 
         private List<CartItem> _items = new List<CartItem>();
 
@@ -19,14 +19,14 @@ namespace E.Domain.Entites
         {
         }
 
-        public Cart(int userId)
+        public Cart(int customerId)
         {
-            if (userId <= 0)
+            if (customerId <= 0)
                 throw new ArgumentException(
                     "Invalid user ID.",
-                    nameof(userId));
+                    nameof(customerId));
 
-            UserId = userId;
+            CustomerId = customerId;
         }
 
 

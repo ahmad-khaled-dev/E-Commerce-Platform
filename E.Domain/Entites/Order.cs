@@ -9,7 +9,7 @@ namespace E.Domain.Entites
 {
     public class Order :BaseEntity
     {
-        public int UserId { get; private set; }
+        public int CustomerId { get; private set; }
          
         public OrderStatus Status { get; private set; } = OrderStatus.Pending;
         public decimal TotalAmount { get; private set; }
@@ -21,11 +21,11 @@ namespace E.Domain.Entites
         
         
         private Order() { }
-        public Order(int userId )
+        public Order(int customerId )
         {
-            if(userId <= 0)
-                throw new ArgumentException("Invalid user ID.", nameof(userId));
-            UserId = userId;
+            if(customerId <= 0)
+                throw new ArgumentException("Invalid user ID.", nameof(customerId));
+            CustomerId = customerId;
             Status = OrderStatus.Pending;
         }
 
