@@ -1,23 +1,26 @@
 ﻿using E.Domain.Entites;
+using E.Domain.Entites.Customers;
 using E.Domain.Entities;
+using E.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace E.Infrastructure.Persistence
 {
 
-    public class AppDbContext : DbContext
+    public class AppDbContext : IdentityDbContext<ApplicationUser,IdentityRole<int>,int>
     {
+        
+         
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)
         {
         }
 
         public DbSet<Product> Products => Set<Product>();
+
+        public DbSet<Customer> Customers => Set<Customer>();
 
         public DbSet<Category> Categories => Set<Category>();
 
@@ -45,4 +48,5 @@ namespace E.Infrastructure.Persistence
         }
     
     }
+
 }
