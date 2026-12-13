@@ -1,5 +1,5 @@
 ﻿using E.Domain.Entites;
-using E.Infrastructure.Identity;
+using E.Domain.Entites.Customers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,21 +11,22 @@ namespace E.Infrastructure.Config
         {
             builder.HasKey(c => c.Id);
 
-            builder.Property(c => c.UserId)
+            builder.Property(c => c.CustomerId)
                 .IsRequired();
 
 
-            builder.HasIndex(c => c.UserId)
+            builder.HasIndex(c => c.CustomerId)
                 .IsUnique();
 
-            builder.HasOne<ApplicationUser>()
+            builder.HasOne<Customer>()
                    .WithOne()
-                   .HasForeignKey<Cart>(c => c.UserId)
+                   .HasForeignKey<Cart>(c => c.CustomerId)
                    .OnDelete(DeleteBehavior.Cascade);
 
 
             builder.Navigation(c => c.Items)
-                   .UsePropertyAccessMode(PropertyAccessMode.Field)
+                    .HasField("_items")  
+                .UsePropertyAccessMode(PropertyAccessMode.Field)
                  ;
         }
          
