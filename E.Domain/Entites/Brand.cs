@@ -11,8 +11,6 @@ namespace E.Domain.Entites
     public class Brand : BaseEntity
     {
         public string Name { get; private set; } = null!;
-
-         
         private Brand() { }
 
         public Brand(string name)
@@ -27,13 +25,13 @@ namespace E.Domain.Entites
 
         public void Rename(string name)
         {
-
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException(
                     "Brand name is required.",
                     nameof(name));
 
             Name = name.Trim();
+            UpdatedAt = DateTime.UtcNow;
         }
     }
 
