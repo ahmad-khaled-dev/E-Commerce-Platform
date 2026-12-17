@@ -1,20 +1,16 @@
-using E.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using E.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
  
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection"))
-    );
+builder.Services.AddInfrastructure(builder.Configuration);
 
 
 var app = builder.Build();
 
 
-
+ 
 app.MapGet("/", () => "Hello World!");
 
 app.Run();

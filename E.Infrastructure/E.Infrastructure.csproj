@@ -17,7 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\E.Application\E.Application.csproj"/>
+
+	 	  <FrameworkReference Include="Microsoft.AspNetCore.App" />
+	   
+    <ProjectReference Include="..\E.Application\E.Application.csproj" />
     <ProjectReference Include="..\E.Domain\E.Domain.csproj" />
   </ItemGroup>
 

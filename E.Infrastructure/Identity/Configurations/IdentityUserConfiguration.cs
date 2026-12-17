@@ -1,0 +1,18 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace E.Infrastructure.Identity.Configurations
+{
+    public class IdentityUserConfiguration : IConfigureOptions<IdentityOptions>
+    {
+        public void Configure(IdentityOptions options)
+        {
+            options.User.RequireUniqueEmail = true;
+        }
+    }
+}
